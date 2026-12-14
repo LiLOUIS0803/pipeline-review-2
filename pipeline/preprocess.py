@@ -17,6 +17,7 @@ def crop_regions(image, boxes):
     """
     crops = []
     for x1, y1, x2, y2 in boxes:
-        crop = [[pixel(image, x, y) for x in range(x1, x2)] for y in range(y1, y2)]
+        # Scale to 0-1 so crops match the input range of the new feature extractor.
+        crop = [[pixel(image, x, y) / 255 for x in range(x1, x2)] for y in range(y1, y2)]
         crops.append(crop)
     return crops
