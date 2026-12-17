@@ -1,3 +1,4 @@
+# Image pipeline
 """Similarity scoring: pick the candidate that looks most like the query object."""
 
 from pipeline.preprocess import crop_regions
