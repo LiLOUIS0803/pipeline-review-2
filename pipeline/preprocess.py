@@ -17,6 +17,7 @@ def crop_regions(image, boxes):
     """
     crops = []
     for x1, y1, x2, y2 in boxes:
-        crop = [[pixel(image, x, y) for x in range(x1, x2)] for y in range(y1, y2)]
+        # Use local coordinates for each preview.
+        crop = [[pixel(image, x, y) for x in range(x2 - x1)] for y in range(y2 - y1)]
         crops.append(crop)
     return crops
